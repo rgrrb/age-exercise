@@ -3,6 +3,7 @@ package com.example.ageexercise
 import android.R.attr.button
 import android.R.attr.name
 import android.os.Bundle
+import android.util.Log
 import android.widget.Space
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -76,55 +77,83 @@ fun MainScreen(modifier: Modifier = Modifier) {
                 .height(350.dp),
             verticalArrangement = Arrangement.Center
         ) {
-            Row(modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center) {
-                Text(text = "Qual é a sua idade?",
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    text = "Qual é a sua idade?",
                     color = Color.Blue,
-                    fontSize = 26.sp)
+                    fontSize = 26.sp
+                )
             }
-            Row(modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center) {
-                Text(text = "Aperte os botões para informar a sua idade",
-                    color = Color.Blue,
-                    fontSize = 18.sp)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    text = "Aperte os botões para informar a sua idade",
+                    color = Color.Black,
+                    fontSize = 18.sp
+                )
             }
 
             var contador by remember {
                 mutableStateOf(value = 0)
             }
 
-            Row(modifier = Modifier
-                .fillMaxWidth()
-                .height(100.dp),
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(100.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center) {
-                Text(text = contador.toString(),
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    text = contador.toString(),
                     color = Color.Blue,
-                    fontSize = 40.sp)
+                    fontSize = 40.sp
+                )
             }
 
-            Row(modifier = Modifier
-                .fillMaxWidth()
-                .height(100.dp),
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(100.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center) {
+                horizontalArrangement = Arrangement.Center
+            ) {
                 Button("-", modifier = Modifier.clickable {
-                    contador--
+                    if (contador > 0)
+                        contador--
+
                 })
                 Spacer(modifier = Modifier.width(10.dp))
                 Button("+", modifier = Modifier.clickable {
-                    contador++
+                    if (contador < 180)
+                        contador++
+
                 })
             }
-            var mensagem: String = "Você é MENOR de idade"
-            Row(modifier = Modifier
-                .fillMaxWidth()
-                .height(100.dp),
+
+            var mensagem: String = when {
+                contador > 60 -> "Você é considerado IDOSO"
+                contador >= 18 -> "Você é MAIOR de idade"
+                else -> "Você é MENOR de idade"
+            }
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(100.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center) {
-                Text(text = mensagem,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    text = mensagem,
                     fontSize = 28.sp,
-                color = Color.Blue)
+                    color = Color.Blue
+                )
             }
         }
     }
@@ -133,15 +162,18 @@ fun MainScreen(modifier: Modifier = Modifier) {
 @Composable
 fun Button(texto: String, modifier: Modifier = Modifier) {
     Column(
-        modifier = Modifier.background(Color.Blue)
+        modifier = modifier
+            .background(Color.Blue)
             .size(45.dp),
         Arrangement.Center,
         Alignment.CenterHorizontally,
 
-    ) {
+        ) {
 
-        Text(text = texto,
+        Text(
+            text = texto,
             fontSize = 35.sp,
-            color = Color.White)
+            color = Color.White
+        )
     }
 }
