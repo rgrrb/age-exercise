@@ -2,6 +2,7 @@ package com.example.ageexercise
 
 import android.R.attr.button
 import android.R.attr.name
+import android.R.attr.text
 import android.os.Bundle
 import android.util.Log
 import android.widget.Space
@@ -74,8 +75,8 @@ fun MainScreen(modifier: Modifier = Modifier) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(350.dp),
-            verticalArrangement = Arrangement.Center
+                .height(420.dp),
+            verticalArrangement = Arrangement.Center,
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -99,7 +100,7 @@ fun MainScreen(modifier: Modifier = Modifier) {
             }
 
             var contador by remember {
-                mutableStateOf(value = 0)
+                mutableStateOf(0)
             }
 
             Row(
@@ -155,6 +156,31 @@ fun MainScreen(modifier: Modifier = Modifier) {
                     color = Color.Blue
                 )
             }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(40.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center
+            ) {
+                var emoji: String
+                if(contador >= 100){
+                     emoji = "☠️"
+                }else if(contador >= 60){
+                    emoji = "\uD83C\uDF85"
+                }else if(contador >= 18){
+                    emoji = "\uD83E\uDDD1\uD83C\uDFFD\u200D\uD83E\uDDB1"
+                }else{
+                    emoji = "\uD83D\uDC66"
+                }
+
+                Text(
+                    text = emoji,
+                    fontSize = 28.sp,
+                    color = Color.Blue
+                )
+            }
+
         }
     }
 }
